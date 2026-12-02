@@ -1,5 +1,13 @@
 # OMMQ 更新日志
 
+## 2026-11-28
+
+### 产物命名去编号,统一中文文件名
+- `strategies/plot_paths.py` 命名规则改为中文、不带编号:`report_image_path(name[, aux])`、`report_data_path(name[, aux])`;28 个策略脚本调用点同步改写,产物仍统一写入 `reports/YYYYMMDD/`
+- 文件名示例:`01.png`→`A股市场全景.png`、`10_600519.png`→`个股技术面_600519.png`、`12_600519_主要财务指标.csv`→`主要财务指标_600519.csv`、`futures_snapshot.csv`→`期货板块快照.csv`;参数化脚本保留代码后缀避免同日覆盖
+- 修复 `stock_index_basis.py` 产物误写 `strategies/reports/`:改用 `plot_paths.report_dir()` 锚定仓库根 `reports/YYYYMMDD/`
+- 同步文档:README / AGENTS.md / strategies/README / market-close-analysis 技能(核心八图清单与嵌图格式改中文文件名)
+
 ## 2026-11-20
 
 ### 新增脚本

@@ -8,7 +8,7 @@
 取数   : 按"配对"降级,金/银两条腿必须同源(现货 XAU/XAG 不可用时整对改用 COMEX 主力连续 GC/SI);
          跨源混用会把期货升贴水带进比值,故绝不允许一条现货、一条期货
 用法   : .\\.venv\\Scripts\\python.exe strategies/global/plot_gold_silver_ratio_120d.py(仓库根目录运行)
-输出   : reports/YYYYMMDD/32_gold_silver_ratio.png(编号规则见 strategies/plot_paths.py)
+输出   : reports/YYYYMMDD/金银比120日走势.png(命名规则见 strategies/plot_paths.py)
 依赖   : akshare>=1.20  pandas  matplotlib
 """
 
@@ -34,8 +34,7 @@ from gindex_fetch import _series, setup_font
 from plot_paths import report_image_path
 
 # ════════════════════════ 可调参数 ════════════════════════
-OUT_NO      = 32          # 扩展图编号(09 起),见 strategies/plot_paths.py;1–31 已占用
-OUT_AUX     = "gold_silver_ratio"
+OUT_NAME    = "金银比120日走势"   # 中文文件名,命名规则见 strategies/plot_paths.py
 WINDOW      = 120         # 走势与回撤的交易日窗口长度
 MIN_ROWS    = WINDOW + 10 # 单腿最少行数,留冗余以免公共日交集不足
 RETRIES     = 2
@@ -202,7 +201,7 @@ def plot(ratio: pd.Series, st: dict, desc: str):
             f"｜回撤基线为窗口内滚动前高,窗口外前高不计入")
     fig.text(0.0125, 0.012, note, fontsize=9.5, color=TEXT_SOFT, ha="left")
 
-    out = report_image_path(OUT_NO, OUT_AUX)
+    out = report_image_path(OUT_NAME)
     fig.savefig(out, dpi=200, bbox_inches="tight", pad_inches=0.3)
     plt.close(fig)
     print(f"已保存: {out}")

@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 """商品期货板块复盘:当日全市场快照 + 六大板块拆解 + 持仓量日增减 TOP10
 
-内容(4 张扩展图,编号规则见 strategies/plot_paths.py;本脚本占用 23–26,09–22 已被其他脚本占用):
-    23 全市场主力合约今日涨跌幅全景(横条,红涨绿跌)
-    24 六大板块平均涨跌幅(柱状,叠加板块内涨/跌家数与全市场均值)
-    25 近 5 个交易日六大板块累计表现(成员归一化后等权平均,起点=100)
-    26 主力合约持仓量日增减 TOP10(增仓红 / 减仓绿,在 32 个主流活跃品种中统计)
+内容(4 张扩展图,命名规则见 strategies/plot_paths.py):
+    - 全市场主力合约今日涨跌幅全景(横条,红涨绿跌)
+    - 六大板块平均涨跌幅(柱状,叠加板块内涨/跌家数与全市场均值)
+    - 近 5 个交易日六大板块累计表现(成员归一化后等权平均,起点=100)
+    - 主力合约持仓量日增减 TOP10(增仓红 / 减仓绿,在 32 个主流活跃品种中统计)
 
 数据源(全走新浪,不经东方财富——clist 接口在本机被限流):
     - 主力连续清单:AKShare ak.futures_display_main_sina()(仅 symbol/exchange/name 三列,
@@ -26,8 +26,8 @@
     集运指数 EC 为运价指数、非商品,不纳入任何板块(快照与全景图仍保留)。
 
 输出:
-    - reports/YYYYMMDD/23_sector.png / 24_sector_avg.png / 25_sector_5d.png / 26_oi_change.png
-    - reports/YYYYMMDD/futures_snapshot.csv(当日全市场快照表)
+    - reports/YYYYMMDD/期货板块涨跌幅全景.png / 六大板块平均涨跌幅.png / 六大板块近5日表现.png / 持仓量日增减TOP10.png
+    - reports/YYYYMMDD/期货板块快照.csv(当日全市场快照表)
 运行:.venv/bin/python strategies/futures/futures_sector_review.py
 """
 
@@ -215,7 +215,7 @@ def build_snapshot(today: dt.date) -> pd.DataFrame:
             "最新价", "昨收盘", "昨结算", "均价", "涨跌幅(%)", "成交量", "持仓量"]
     df = df[cols].sort_values("代码").reset_index(drop=True)
 
-    csv_path = report_file_path("futures_snapshot", "csv")
+    csv_path = report_file_path("期货板块快照", "csv")
     df.to_csv(csv_path, index=False, encoding="utf-8-sig")
     print(f"快照已保存: {csv_path}(共 {len(df)} 个品种)")
     return df
@@ -400,7 +400,7 @@ def main() -> None:
     fig.suptitle(f"商品期货主力合约今日涨跌幅全景({today})　来源:OMMQ",
                  fontsize=16, fontweight="bold")
     fig.tight_layout(rect=(0, 0, 1, 0.98))
-    out9 = report_image_path(23, "sector")
+    out9 = report_image_path("期货板块涨跌幅全景")
     fig.savefig(out9, dpi=150, bbox_inches="tight")
     plt.close(fig)
 
@@ -409,7 +409,7 @@ def main() -> None:
     fig.suptitle(f"六大板块平均涨跌幅(主力合约)({today})　来源:OMMQ",
                  fontsize=16, fontweight="bold")
     fig.tight_layout(rect=(0, 0, 1, 0.96))
-    out10 = report_image_path(24, "sector_avg")
+    out10 = report_image_path("六大板块平均涨跌幅")
     fig.savefig(out10, dpi=150, bbox_inches="tight")
     plt.close(fig)
 
@@ -418,7 +418,7 @@ def main() -> None:
     fig.suptitle(f"六大板块近 5 个交易日累计表现({today})　来源:OMMQ",
                  fontsize=16, fontweight="bold")
     fig.tight_layout(rect=(0, 0, 1, 0.96))
-    out11 = report_image_path(25, "sector_5d")
+    out11 = report_image_path("六大板块近5日表现")
     fig.savefig(out11, dpi=150, bbox_inches="tight")
     plt.close(fig)
 
@@ -427,7 +427,7 @@ def main() -> None:
     fig.suptitle(f"主力合约持仓量日增减 TOP10(增仓 TOP5 + 减仓 TOP5)({today})　来源:OMMQ",
                  fontsize=16, fontweight="bold")
     fig.tight_layout(rect=(0, 0, 1, 0.96))
-    out12 = report_image_path(26, "oi_change")
+    out12 = report_image_path("持仓量日增减TOP10")
     fig.savefig(out12, dpi=150, bbox_inches="tight")
     plt.close(fig)
 

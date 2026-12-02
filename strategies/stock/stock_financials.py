@@ -7,8 +7,8 @@
       ak.stock_financial_report_sina(symbol="sh600519", indicator="利润表")
 
 说明:东方财富接口在本机被限流,故采用同花顺 + 源。
-输出:reports/YYYYMMDD/12_<代码>_<指标或报表名>.csv(utf-8-sig,Excel 可直接打开)
-      reports/YYYYMMDD/12_<代码>.png(中文图表，与 CSV 同目录同前缀)
+输出:reports/YYYYMMDD/<指标或报表名>_<代码>.csv(utf-8-sig,Excel 可直接打开)
+      reports/YYYYMMDD/个股财务_<代码>.png(中文图表,与 CSV 同目录)
 运行:uv run python strategies/stock/stock_financials.py [股票代码]   # 默认 600519
 """
 
@@ -226,7 +226,7 @@ def plot_overview(code: str, ind: pd.DataFrame) -> str | None:
     )
     fig.tight_layout(rect=(0, 0, 1, 0.96))
 
-    out = report_image_path(12, code)
+    out = report_image_path("个股财务", code)
     fig.savefig(out, dpi=150, bbox_inches="tight")
     plt.close(fig)
     return out
@@ -240,7 +240,7 @@ def main() -> None:
     # 1) 主要财务指标
     try:
         ind = fetch_main_indicators(code)
-        path = report_data_path(12, code, "主要财务指标")
+        path = report_data_path("主要财务指标", code)
         ind.to_csv(path, index=False, encoding="utf-8-sig")
         print(f"[OK] 主要财务指标: {ind.shape[0]} 期 x {ind.shape[1]} 指标 -> {path}")
         latest = ind.sort_values("报告期", ascending=False).head(3)
@@ -260,7 +260,7 @@ def main() -> None:
     for name in REPORTS:
         try:
             df = fetch_report(stock, name)
-            path = report_data_path(12, code, name)
+            path = report_data_path(name, code)
             df.to_csv(path, index=False, encoding="utf-8-sig")
             periods = df.shape[0]
             print(f"[OK] {name}: {periods} 期 x {df.shape[1]} 项 -> {path}")

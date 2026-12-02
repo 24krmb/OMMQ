@@ -9,7 +9,7 @@
     数据源:AKShare: ak.stock_sector_spot(indicator="概念")( newFLJK 概念板块)
 
 说明:东方财富 clist 接口在限流,故行业改用申万一级、概念改用源。
-输出:reports/YYYYMMDD/03.png(编号规则见 strategies/plot_paths.py)
+输出:reports/YYYYMMDD/板块涨跌幅TOP5.png(命名规则见 strategies/plot_paths.py)
 运行:uv run python strategies/stock/sector_top5_chart.py
 """
 
@@ -101,7 +101,7 @@ def main() -> None:
     )
     fig.tight_layout(rect=(0, 0, 1, 0.94))
 
-    out = report_image_path(3)
+    out = report_image_path("板块涨跌幅TOP5")
     fig.savefig(out, dpi=150, bbox_inches="tight")
     print(f"图表已保存: {out}")
     print("\n[行业 TOP5 · 申万一级]\n" + ind.to_string(index=False))

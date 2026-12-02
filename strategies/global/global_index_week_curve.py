@@ -7,7 +7,7 @@
     - 恒生指数:ak.index_hk_daily_sina("HSI")
     - 标普500:ak.index_us_daily_sina(".INX")
     说明:恒指/标普停市日无数据(如节假日),曲线自动跳过该日。
-输出:reports/YYYYMMDD/15_global_index_week.png(编号规则见 strategies/plot_paths.py)
+输出:reports/YYYYMMDD/全球指数周度收益.png(命名规则见 strategies/plot_paths.py)
 运行:uv run python strategies/global/global_index_week_curve.py [起始日 YYYYMMDD] [结束日 YYYYMMDD]
 """
 
@@ -114,7 +114,7 @@ def main() -> None:
     )
     fig.tight_layout(rect=(0, 0, 1, 0.93))
 
-    out = report_image_path(15, "global_index_week")
+    out = report_image_path("全球指数周度收益")
     fig.savefig(out, dpi=150, bbox_inches="tight")
     plt.close(fig)
     print(f"\n图表已保存: {out}")

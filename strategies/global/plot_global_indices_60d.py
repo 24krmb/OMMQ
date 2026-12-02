@@ -9,7 +9,7 @@
            各指数统一在区间首日归一化为 0%，起点一致、可直接对比。
 用法     : python plot_global_indices_60d.py
 取数     : 复用同目录 gindex_fetch.py(多源降级 + 重试 + 中文字体)
-输出     : reports/YYYYMMDD/16_global_index_60d.png(编号遵循 strategies/plot_paths.py)
+输出     : reports/YYYYMMDD/全球主要股指60日对比.png(命名遵循 strategies/plot_paths.py)
 依赖     : akshare>=1.20  pandas  matplotlib  requests
 """
 
@@ -25,7 +25,7 @@ import matplotlib.pyplot as plt
 import matplotlib.ticker as mticker
 import matplotlib.dates as mdates
 import akshare as ak
-# 产物统一落盘 reports/<当天日期>/,复用仓库统一编号规则
+# 产物统一落盘 reports/<当天日期>/,复用仓库中文命名规则
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _ROOT = os.path.dirname(os.path.dirname(_HERE))
 for _p in (_HERE, os.path.join(_ROOT, "strategies"), _ROOT):
@@ -37,8 +37,7 @@ from gindex_fetch import (EM_CALL_PAUSE, N_DAYS, WINDOW_ROWS, em_global, fetch_i
 from plot_paths import report_image_path
 
 # ════════════════════════ 可调参数 ════════════════════════
-OUT_NO        = 16          # 扩展图编号(09 起),见 strategies/plot_paths.py
-OUT_AUX       = "global_index_60d"
+OUT_NAME      = "全球主要股指60日对比"   # 中文文件名,命名规则见 strategies/plot_paths.py
 COLOR_MODE    = "classic"   # "classic"=经典多色；"sign"=红涨绿跌按盈亏着色
 # ══════════════════════════════════════════════════════════
 TEXT_C   = "#27254c"
@@ -163,7 +162,7 @@ def plot(cur: dict, sources: dict, failed: list):
         note += "｜未获取到: " + "、".join(failed)
     ax.set_title(note, fontsize=10.5, color=TEXT_SOFT, loc="left", pad=12)
 
-    out = report_image_path(OUT_NO, OUT_AUX)
+    out = report_image_path(OUT_NAME)
     fig.savefig(out, dpi=200, bbox_inches="tight", pad_inches=0.3)
     plt.close(fig)
     print(f"已保存: {out}")

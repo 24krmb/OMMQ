@@ -9,7 +9,7 @@
       gindex_fetch.py 的 fetch_index 重试/降级逻辑)
 用法:.\\.venv\\Scripts\\python.exe strategies/global/plot_spx_vix_60d.py [交易日数]
       (交易日数默认60;复用上游取数链单次最多返回140个交易日,超出则按140天绘制并提示)
-输出:reports/YYYYMMDD/27_spx_vix_60d.png(编号规则见 strategies/plot_paths.py)
+输出:reports/YYYYMMDD/标普500与VIX60日.png(命名规则见 strategies/plot_paths.py)
 依赖:akshare>=1.20  pandas  matplotlib  requests
 """
 
@@ -30,7 +30,7 @@ import requests
 
 warnings.filterwarnings("ignore")
 
-# 复用仓库共享模块:根目录 plot_utils 配色、strategies/plot_paths 编号、同目录 gindex_fetch 降级取数
+# 复用仓库共享模块:根目录 plot_utils 配色、strategies/plot_paths 中文命名、同目录 gindex_fetch 降级取数
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _ROOT = os.path.dirname(os.path.dirname(_HERE))
 for _p in (_HERE, os.path.join(_ROOT, "strategies"), _ROOT):
@@ -43,8 +43,7 @@ from plot_utils import DOWN_COLOR, UP_COLOR
 
 # ════════════════════════ 可调参数 ════════════════════════
 N_DAYS_DEFAULT = 60            # 交易日窗口长度(可用命令行参数覆盖)
-OUT_NO         = 27            # 扩展图编号(09 起),见 strategies/plot_paths.py;17–20 属 trend_charts.py
-OUT_AUX        = "spx_vix_60d"
+OUT_NAME       = "标普500与VIX60日"   # 中文文件名,命名规则见 strategies/plot_paths.py
 VIX_ALERT      = 20.0          # VIX 警戒线:≥20 通常代表避险情绪升温
 VIX_URL        = "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv"
 TEXT_C   = "#27254c"
@@ -191,7 +190,7 @@ def plot(cum: pd.Series, vix: pd.Series | None) -> str:
         note += "｜未获取到VIX"
     ax1.set_title(note, fontsize=10.5, color=TEXT_SOFT, loc="left", pad=12)
 
-    out = report_image_path(OUT_NO, OUT_AUX)
+    out = report_image_path(OUT_NAME)
     fig.savefig(out, dpi=200, bbox_inches="tight", pad_inches=0.3)
     plt.close(fig)
     return out

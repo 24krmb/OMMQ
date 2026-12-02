@@ -12,7 +12,7 @@
     - 东方财富 个股主力资金流向历史接口(push2his)在本机被限流,无法取数；
     - 本图采用「同花顺 资金流」口径:以资金流入/流出净额刻画个股资金动向,
       并给出全市场横向排行,替代主力资金历史曲线。
-输出:reports/YYYYMMDD/11_<代码>.png(编号规则见 strategies/plot_paths.py)
+输出:reports/YYYYMMDD/个股资金流_<代码>.png(命名规则见 strategies/plot_paths.py)
 运行:uv run python strategies/stock/stock_money_flow.py [股票代码]   # 默认 600519
 """
 
@@ -159,7 +159,7 @@ def main() -> None:
     )
     fig.tight_layout(rect=(0, 0, 1, 0.95))
 
-    out = report_image_path(11, code)
+    out = report_image_path("个股资金流", code)
     fig.savefig(out, dpi=150, bbox_inches="tight")
     plt.close(fig)
     print(f"图表已保存: {out}")

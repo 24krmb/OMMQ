@@ -10,7 +10,7 @@
 数据源:ak.stock_financial_abstract(新浪源,重塑为旧同花顺财务摘要"按年度"口径)
         (年报口径,营收/净利为全年累计值;同花顺接口已于 akshare 1.20.65 移除)
 说明:与 stock_financials.py 的**季度**概览图互补,本图按**年度**呈现长周期趋势。
-输出:reports/YYYYMMDD/13_<代码>.png(编号规则见 strategies/plot_paths.py)
+输出:reports/YYYYMMDD/年度财务概览_<代码>.png(命名规则见 strategies/plot_paths.py)
 运行:uv run python strategies/stock/stock_financials_annual.py [股票代码] [年数]   # 默认 600519 10
 """
 
@@ -147,7 +147,7 @@ def main() -> None:
     )
     fig.tight_layout(rect=(0, 0, 1, 0.95))
 
-    out = report_image_path(13, code)
+    out = report_image_path("年度财务概览", code)
     fig.savefig(out, dpi=150, bbox_inches="tight")
     plt.close(fig)
     print(f"图表已保存: {out}")

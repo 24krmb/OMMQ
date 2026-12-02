@@ -8,7 +8,7 @@
     行业清单:申万一级行业 ak.index_first_info_sw()
     涨跌幅 = 当日收盘 / 前一日收盘 - 1
 说明:口径为申万一级行业(与 Wind 一致)；东方财富接口在本机被限流,故走申万源。
-输出:reports/YYYYMMDD/04.png(编号规则见 strategies/plot_paths.py)
+输出:reports/YYYYMMDD/行业轮动热力图.png(命名规则见 strategies/plot_paths.py)
 运行:uv run python strategies/stock/sector_rotation_heatmap.py [交易日数]   # 默认 20
 """
 
@@ -135,7 +135,7 @@ def main() -> None:
     date = latest_trade_date()
     mat, dates = build_matrix(n)
 
-    out = report_image_path(4)
+    out = report_image_path("行业轮动热力图")
     draw_heatmap(mat, dates, out)
     print(f"图表已保存: {out}")
 

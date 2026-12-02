@@ -31,8 +31,10 @@ import matplotlib.pyplot as plt
 import pandas as pd
 # ==================== 可修改配置 ====================
 HISTORY_DAYS = 366 # 历史区间: 近 1 年
-# 图表铁律: 所有图表产物归档至 reports/日期/ 目录(与收盘报告同规范)
-OUTPUT_DIR = Path(__file__).resolve().parent.parent / "reports" / dt.date.today().strftime("%Y%m%d")
+# 图表铁律: 所有图表产物归档至仓库根 reports/YYYYMMDD/ 目录(与收盘报告同规范)
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # strategies/,复用共享模块
+from plot_paths import report_dir
+OUTPUT_DIR = Path(report_dir())                                  # 锚定仓库根,自动创建
 PRODUCTS = {                           # 期货代码 -> (品种名, 现货指数代码)
     "IM": ("中证1000", "000852"),
     "IF": ("沪深300", "000300"),

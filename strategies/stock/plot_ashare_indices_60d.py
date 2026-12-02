@@ -10,7 +10,7 @@ A股主要宽基指数近60个交易日累计收益率对比图
 口径提醒 : 均为人民币计价价格指数(不含分红);上证指数是综合指数,与其余成分指数口径不同,横向对比时注意。
 用法     : python strategies/stock/plot_ashare_indices_60d.py
 取数     : 复用 strategies/global/gindex_fetch.py
-输出     : reports/YYYYMMDD/31_ashare_index_60d.png
+输出     : reports/YYYYMMDD/A股宽基指数60日对比.png
 """
 
 import os
@@ -37,8 +37,7 @@ from gindex_fetch import (EM_CALL_PAUSE, N_DAYS, cni_a, csindex_a, fetch_index,
 from plot_paths import report_image_path
 
 # ════════════════════════ 可调参数 ════════════════════════
-OUT_NO         = 31          # 扩展图编号(09 起),见 strategies/plot_paths.py;1–30 已占用
-OUT_AUX        = "ashare_index_60d"
+OUT_NAME       = "A股宽基指数60日对比"   # 中文文件名,命名规则见 strategies/plot_paths.py
 COLOR_MODE     = "classic"   # "classic"=经典多色；"sign"=红涨绿跌按盈亏着色
 LOOKBACK_ROWS  = 120         # 每条指数回看最近120个交易日参与公共日求交集(同市场,交集即日历)
 MAX_STALE_DAYS = 10          # 序列最新收盘落后全场超过此天数即剔除,见 main 中的说明
@@ -155,7 +154,7 @@ def plot(cur: dict, missing: list):
         note += "｜未纳入: " + "、".join(missing)
     ax.set_title(note, fontsize=10.5, color=TEXT_SOFT, loc="left", pad=12)
 
-    out = report_image_path(OUT_NO, OUT_AUX)
+    out = report_image_path(OUT_NAME)
     fig.savefig(out, dpi=200, bbox_inches="tight", pad_inches=0.3)
     plt.close(fig)
     print(f"已保存: {out}")

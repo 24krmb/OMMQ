@@ -10,7 +10,7 @@
 数据源:个股日线 ak.stock_zh_a_hist_sina(adjust="qfq")(前复权)
 指标计算:ta-lib(MACD 快8.39/慢17.52/信号9.05,RSI 14)——先在全历史上计算指标(保证热身期),
 再截取展示窗口
-输出:reports/YYYYMMDD/10_<代码>.png(编号规则见 strategies/plot_paths.py)
+输出:reports/YYYYMMDD/个股技术面_<代码>.png(命名规则见 strategies/plot_paths.py)
 运行:uv run python strategies/stock/stock_technical.py [股票代码] [交易日数]   # 默认 600519 120
 """
 
@@ -175,7 +175,7 @@ def main() -> None:
     )
     fig.tight_layout()
 
-    out = report_image_path(10, code)
+    out = report_image_path("个股技术面", code)
     fig.savefig(out, dpi=150, bbox_inches="tight")
     plt.close(fig)
     print(f"图表已保存: {out}")

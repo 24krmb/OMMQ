@@ -15,11 +15,11 @@
   本脚本在 akshare 1.20.65 / Python 3.12 实测通过):
 
 输出:
-  reports/YYYYMMDD/17_美股七巨头.png
-  reports/YYYYMMDD/18_费半SOX.png
-  reports/YYYYMMDD/19_创业板指vs纳指.png
-  reports/YYYYMMDD/20_沪深300vs标普500.png
-  (编号规则见 strategies/plot_paths.py,01–16 已被现有脚本占用)
+  reports/YYYYMMDD/美股七巨头.png
+  reports/YYYYMMDD/费半SOX.png
+  reports/YYYYMMDD/创业板指vs纳指.png
+  reports/YYYYMMDD/沪深300vs标普500.png
+  (命名规则见 strategies/plot_paths.py)
 
 数据源(自动重试 + 自动降级):
   美股个股:东方财富 stock_us_hist_em(前复权) → 失败自动切新浪 stock_us_hist_sina(前复权)
@@ -246,22 +246,22 @@ def main():
     print(f"数据源:{'新浪财经(AK_PREFER_SINA=1)' if PREFER_SINA else '东方财富优先，失败自动切换新浪'}")
     footer = "来源：OMMQ"
 
-    # 组定义:kind 用于副标题,no/aux 为 reports/YYYYMMDD/ 下的编号与文件名后缀
+    # 组定义:kind 用于副标题,name 为 reports/YYYYMMDD/ 下的中文文件名(不带扩展名)
     groups = [
-        dict(kind="giants", colors=STOCK_COLORS, no=17, aux="美股七巨头",
+        dict(kind="giants", colors=STOCK_COLORS, name="美股七巨头",
              title="美股七巨头近三年走势对比",
              items=[(f"{name} {ticker}", lambda n=name, e=em, t=ticker: fetch_us_stock(n, e, t, start, end))
                     for name, em, ticker in US_STOCKS]),
-        dict(kind="single", colors={"费城半导体指数": BLUE}, no=18, aux="费半SOX",
+        dict(kind="single", colors={"费城半导体指数": BLUE}, name="费半SOX",
              title="费城半导体指数(SOX)近三年走势",
              items=[("费城半导体指数", lambda: fetch_us_index(".SOX", start, end))]),
         dict(kind="growth", colors={"创业板指": UP, "纳斯达克综合指数": BLUE},
-             no=19, aux="创业板指vs纳指",
+             name="创业板指vs纳指",
              title="创业板指 vs 纳斯达克综合指数:近三年走势对比",
              items=[("创业板指", lambda: fetch_cn_index("399006", "sz399006", start, end)),
                     ("纳斯达克综合指数", lambda: fetch_us_index(".IXIC", start, end))]),
         dict(kind="core", colors={"沪深300": UP, "标普500": BLUE},
-             no=20, aux="沪深300vs标普500",
+             name="沪深300vs标普500",
              title="沪深300 vs 标普500:近三年走势对比",
              items=[("沪深300", lambda: fetch_cn_index("000300", "sh000300", start, end)),
                     ("标普500", lambda: fetch_us_index(".INX", start, end))]),
@@ -290,7 +290,7 @@ def main():
         norm = normalize(raw, start, end)
         for label, s in norm.items():
             SUMMARY.append((g["title"], label, days[label], s.iloc[-1] - 100.0, srcs[label]))
-        out = report_image_path(g["no"], g["aux"])
+        out = report_image_path(g["name"])
         plot_group(g["title"], build_subtitle(g["kind"], raw, norm),
                    norm, g["colors"], out, footer)
 

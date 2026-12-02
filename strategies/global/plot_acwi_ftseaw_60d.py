@@ -8,7 +8,7 @@ r"""MSCI ACWI 与富时 All-World 近60个交易日累计收益对比
       交易日与估值时点一致,不存在跨时区快照错位;两序列取公共交易日交集后对齐
 用法:.\.venv\Scripts\python.exe strategies/global/plot_acwi_ftseaw_60d.py [交易日数]
       (交易日数默认60;复用上游取数链单次最多返回140个交易日,超出则按140天绘制并提示)
-输出:reports/YYYYMMDD/28_acwi_ftseaw_60d.png(编号规则见 strategies/plot_paths.py)
+输出:reports/YYYYMMDD/MSCI与富时All-World60日.png(命名规则见 strategies/plot_paths.py)
 依赖:akshare>=1.20  pandas  matplotlib  requests
 """
 
@@ -23,7 +23,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 import requests
 warnings.filterwarnings("ignore")
-# 复用仓库共享模块:gindex_fetch 降级取数/字体、plot_paths 编号、plot_utils 配色
+# 复用仓库共享模块:gindex_fetch 降级取数/字体、plot_paths 中文命名、plot_utils 配色
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _ROOT = os.path.dirname(os.path.dirname(_HERE))
 for _p in (_HERE, os.path.join(_ROOT, "strategies"), _ROOT):
@@ -35,8 +35,7 @@ from plot_utils import DOWN_COLOR, UP_COLOR
 
 # ════════════════════════ 可调参数 ════════════════════════
 N_DAYS_DEFAULT = 60            # 交易日窗口长度(可用命令行参数覆盖)
-OUT_NO         = 28            # 扩展图编号(09 起),见 strategies/plot_paths.py;17–20 属 trend_charts.py
-OUT_AUX        = "acwi_ftseaw_60d"
+OUT_NAME       = "MSCI与富时All-World60日"   # 中文文件名,命名规则见 strategies/plot_paths.py
 SA_URL         = "https://api.stockanalysis.com/api/symbol/e/{sym}/history"
 TEXT_C   = "#27254c"
 TEXT_SOFT = "#73718b"
@@ -162,7 +161,7 @@ def plot(cur: dict[str, pd.Series], span: pd.Series | None) -> str:
     if len(names) < 2:
         note += "｜未获取到: " + "、".join(n for n in SERIES if n not in cur)
     ax1.set_title(note, fontsize=10.5, color=TEXT_SOFT, loc="left", pad=12)
-    out = report_image_path(OUT_NO, OUT_AUX)
+    out = report_image_path(OUT_NAME)
     fig.savefig(out, dpi=200, bbox_inches="tight", pad_inches=0.3)
     plt.close(fig)
     return out

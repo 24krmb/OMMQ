@@ -11,7 +11,7 @@
     - 月频截面:ak.index_analysis_monthly_sw(symbol="一级行业", date=月末)
     - 有效月末日期:ak.index_analysis_week_month_sw(symbol="month")
 口径:历史分位 = 该行业当前 PE/PB 在其近 5 年月频序列中的分位数(0~100,越高越贵)。
-输出:reports/YYYYMMDD/09_industry_valuation.png(编号规则见 strategies/plot_paths.py)
+输出:reports/YYYYMMDD/行业估值分位.png(命名规则见 strategies/plot_paths.py)
 运行:uv run python strategies/stock/industry_valuation_percentile.py [历史年数]   # 默认 5
 """
 
@@ -131,7 +131,7 @@ def main() -> None:
         fontsize=16, fontweight="bold",
     )
     fig.tight_layout(rect=(0, 0, 1, 0.95))
-    out = report_image_path(9, "industry_valuation")
+    out = report_image_path("行业估值分位")
     fig.savefig(out, dpi=150, bbox_inches="tight")
     plt.close(fig)
     print(f"图表已保存: {out}")

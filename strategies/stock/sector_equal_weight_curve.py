@@ -508,7 +508,7 @@ def _write_report(result: dict, stats: dict, bh_stats: dict, bench_stats: dict,
 
     out_dir = report_dir()
     years = int(round(stats["years"]))
-    path = os.path.join(out_dir, f"{block}_equal_weight_{years}y_report.md")
+    path = os.path.join(out_dir, f"板块等权回测_{block}_{years}y.md")
     with open(path, "w", encoding="utf-8") as f:
         f.write("\n".join(md) + "\n")
     print(f"简报已保存: {path}")
@@ -596,7 +596,7 @@ def main() -> None:
         print(f"  {year}   {v['port']:+9.2%}  {v['bh']:+9.2%}  {v['bench']:+9.2%}")
 
     # 产物
-    image_path = report_image_path(21, f"{args.block}_equal_weight_{int(round(args.years))}y")
+    image_path = report_image_path("板块等权回测", f"{args.block}_{int(round(args.years))}y")
     image_name = os.path.basename(image_path)
     _plot(result, stats, args.block, args.name,
           len(codes), used, image_path)

@@ -11,7 +11,7 @@
 说明:
     - 仅取商品期货(dce/czce/shfe/gfex/ine),剔除中金所金融期货(字段布局不同)。
     - 东方财富 clist 接口在本机被限流,故直接走行情接口并按字段索引解析。
-输出:reports/YYYYMMDD/06.png(编号规则见 strategies/plot_paths.py)
+输出:reports/YYYYMMDD/商品期货涨跌幅TOP5.png(命名规则见 strategies/plot_paths.py)
 运行:uv run python strategies/futures/futures_top5_chart.py
 """
 
@@ -151,7 +151,7 @@ def main() -> None:
                  fontsize=16, fontweight="bold")
     fig.tight_layout(rect=(0, 0, 1, 0.94))
 
-    out = report_image_path(6)
+    out = report_image_path("商品期货涨跌幅TOP5")
     fig.savefig(out, dpi=150, bbox_inches="tight")
     print(f"图表已保存: {out}")
     print(f"\n[涨幅 TOP{TOP_N}]\n" + top[["合约", "代码", "涨跌幅"]].to_string(index=False))

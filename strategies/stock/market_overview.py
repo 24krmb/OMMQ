@@ -13,7 +13,7 @@
     - 成交额:中证指数官网 ak.index_hist_csindex("000001")(上证综指成交金额,亿元)
     - 涨跌家数:乐咕乐股 ak.stock_market_activity_legu
 说明:东方财富接口限流,故全部改用 / 中证指数 / 乐咕数据源。
-输出:reports/YYYYMMDD/01.png(编号规则见 strategies/plot_paths.py)
+输出:reports/YYYYMMDD/A股市场全景.png(命名规则见 strategies/plot_paths.py)
 运行:uv run python strategies/stock/market_overview.py [交易日数]
 """
 
@@ -201,7 +201,7 @@ def main() -> None:
     # rect 不传:让 tight_layout 走自然路径自动预留 suptitle 空间(传 rect 会双重预留)
     fig.tight_layout()
 
-    out = report_image_path(1)
+    out = report_image_path("A股市场全景")
     fig.savefig(out, dpi=150, bbox_inches="tight")
     plt.close(fig)
     print(f"图表已保存: {out}")

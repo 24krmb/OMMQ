@@ -50,7 +50,7 @@ uv run python strategies/futures/futures_basis_spread.py
 Get-ChildItem reports/YYYYMMDD/*.png
 ```
 
-脚本已把图直接写入当天目录 `reports/YYYYMMDD/`,应得到 8 张按固定编号命名的核心图(编号规则见 `strategies/plot_paths.py`):`01` market_overview / `02` market_sentiment / `03` sector_top5 / `04` sector_rotation / `05` money_flow_trend / `06` futures_top5 / `07` futures_volume_oi / `08` futures_basis；扩展图从 `09` 起加名称后缀(如 `09_industry_valuation.png`)。
+脚本已把图直接写入当天目录 `reports/YYYYMMDD/`,应得到 8 张核心图(中文文件名即图名,命名规则见 `strategies/plot_paths.py`):`A股市场全景.png` market_overview / `市场情绪.png` market_sentiment / `板块涨跌幅TOP5.png` sector_top5 / `行业轮动热力图.png` sector_rotation / `两融资金趋势.png` money_flow_trend / `商品期货涨跌幅TOP5.png` futures_top5 / `期货量仓.png` futures_volume_oi / `期货基差与跨期价差.png` futures_basis;扩展图同理中文命名(如 `行业估值分位.png`),参数化脚本以代码为后缀(如 `个股技术面_600519.png`)。
 
 ### 第 3 步:读图核验(关键,不得跳过)
 
@@ -75,8 +75,8 @@ Get-ChildItem reports/YYYYMMDD/*.png
 
 ### 第 5 步:生成图文报告
 
-1. 图片已由脚本按当天日期直接写入 `reports/YYYYMMDD/`(核心八图 `01.png`–`08.png` 编号固定),无需复制或改名。
-2. 报告文件:`reports/YYYYMMDD/market_close_analysis_YYYYMMDD.md`(MD 与图片同目录；单主题日报可按 `market_overview_YYYYMMDD.md` 等脚本名命名),正文一律用 `./<NN>.png` 相对路径嵌入。
+1. 图片已由脚本按当天日期直接写入 `reports/YYYYMMDD/`(核心八图中文文件名固定,见第 2 步清单),无需复制或改名。
+2. 报告文件:`reports/YYYYMMDD/market_close_analysis_YYYYMMDD.md`(MD 与图片同目录；单主题日报可按 `market_overview_YYYYMMDD.md` 等脚本名命名),正文一律用 `./<中文名>.png` 相对路径嵌入。
 
 **报告结构模板(七节):**
 
@@ -97,7 +97,7 @@ Get-ChildItem reports/YYYYMMDD/*.png
 > 免责声明(固定文案)
 ```
 
-每张图嵌入格式:`![标题](./<NN>.png)`,下一行斜体 `*图N:一句话说明(含数据日期)*`。
+每张图嵌入格式:`![标题](./<中文名>.png)`,下一行斜体 `*图N:一句话说明(含数据日期)*`。
 
 ### 第 6 步:收尾
 

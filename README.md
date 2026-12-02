@@ -20,7 +20,7 @@ OMMQ 是一个**轻量级、本地优先**的 A股、期货投研工作台,不�
 
 ## 策略脚本
 
-`strategies/` 下的脚本**独立于技能体系**,直接用拉取公开数据并出图,可单独运行或作为取数参考。图表产物按**当天日期**统一写入 `reports/YYYYMMDD/`(编号规则见 `strategies/plot_paths.py`:核心八图 01–08、扩展研究图 09 起,参数化脚本以代码作后缀避免覆盖)；CSV 数据文件同样写入 `reports/YYYYMMDD/`,按 `<编号>_<代码或名称>_<文件>.csv` 命名(如 `12_600519_主要财务指标.csv`,与 `12_600519.png` 同目录),无编号归属的快照类数据用 `futures_snapshot.csv` 这类名称。
+`strategies/` 下的脚本**独立于技能体系**,直接用拉取公开数据并出图,可单独运行或作为取数参考。图表产物按**当天日期**统一写入 `reports/YYYYMMDD/`,文件名用**中文**、不带编号(命名规则见 `strategies/plot_paths.py`;参数化脚本以代码作后缀避免覆盖,如 `个股技术面_600519.png`)；CSV 数据文件同样写入 `reports/YYYYMMDD/`,中文命名(如 `主要财务指标_600519.csv`,与 `个股财务_600519.png` 同目录),快照类数据用 `期货板块快照.csv` 这类名称。
 
 | 脚本 | 用途 |
 | --- | --- |
@@ -143,14 +143,14 @@ OMMQ/
 │   │   ├── data-gotchas.md       # 取数备忘
 │   │   └── backtest-lessons.md   # 回测教训(入口/断点续传/产物归档/约束)
 │   └── Example/                  # README 案例图
-├── reports/                      # 产物归档:reports/YYYYMMDD/(编号规则见 strategies/plot_paths.py)
+├── reports/                      # 产物归档:reports/YYYYMMDD/(命名规则见 strategies/plot_paths.py)
 ├── strategies/                   # 量化策略与图表脚本
 │   ├── stock/                    # A 股相关脚本(除标注外基于 Akshare)
 │   ├── global/                   # 全球市场脚本(标普/纳指/恒指/日经/宽基,取数走新浪·东财·CBOE·ETF)
 │   │   └── gindex_fetch.py       # 全球/A股指数共享取数模块(多源降级 + 中文字体回退)
 │   ├── futures/                  # 期货相关脚本(含股指期现基差)
 │   ├── tqsdk/                    # 期货量化脚本(需 tqsdk + 账户)
-│   ├── plot_paths.py             # 产物编号归档共享模块
+│   ├── plot_paths.py             # 产物中文命名归档共享模块
 │   ├── fetch_daily.py            # 本地日线行情缓存(写入 data/daily/,parquet)
 │   └── output/                   # 脚本生成的图表与数据产物
 ├── backtest/                     # 自定义板块等权回测(参数化,通达信数据)

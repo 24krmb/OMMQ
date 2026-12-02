@@ -13,7 +13,7 @@
     - 股指期货主力合约行情: AKShare: ak.futures_zh_realtime_sina
     - 现货指数(沪深300/上证50/中证500/中证1000):中证指数官网 ak.index_hist_csindex
 说明:东方财富接口在本机被限流,故全部改用生意社 /  / 中证指数源。
-输出:reports/YYYYMMDD/08.png(编号规则见 strategies/plot_paths.py)
+输出:reports/YYYYMMDD/期货基差与跨期价差.png(命名规则见 strategies/plot_paths.py)
 运行:uv run python strategies/futures/futures_basis_spread.py [历史交易日数]   # 默认 15
 """
 
@@ -243,7 +243,7 @@ def main() -> None:
     )
     fig.tight_layout(rect=(0, 0, 1, 0.97))
 
-    out = report_image_path(8)
+    out = report_image_path("期货基差与跨期价差")
     fig.savefig(out, dpi=150, bbox_inches="tight")
     plt.close(fig)
     print(f"图表已保存: {out}")

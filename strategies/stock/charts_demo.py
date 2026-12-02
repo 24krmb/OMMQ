@@ -6,7 +6,7 @@
 4. 热力图: 模拟策略净值相关性矩阵 (随机数据, 仅演示)
 
 运行: uv run python strategies/charts_demo.py
-输出: reports/YYYYMMDD/16_*.png
+输出: reports/YYYYMMDD/ 下的示例四图(折线图_白酒指数.png 等)
 """
 
 from __future__ import annotations
@@ -33,7 +33,7 @@ def main() -> None:
     wine = ak.stock_board_industry_index_ths(symbol="白酒", start_date="20260901", end_date="20261023")
     wine = wine.set_index("日期")
     pm.plot_line(wine["收盘价"], title="白酒板块指数收盘价 (2026-09 ~ 2026-10)",
-                 xlabel="日期", ylabel="指数点", path=f"{OUT}/16_1_line_白酒指数.png")
+                 xlabel="日期", ylabel="指数点", path=f"{OUT}/折线图_白酒指数.png")
     # 2) 柱状图 —— 行业板块周涨幅 TOP15 (红涨绿跌由数值正负自动着色)
     #    (自足计算: 10-09 前收盘 -> 10-16 收盘, 与当年 industry_top5 脚本口径一致)
     import time as _time
@@ -53,12 +53,12 @@ def main() -> None:
               .sort_values("区间涨幅%", ascending=False, ignore_index=True))
     pm.plot_bar(boards.head(15).set_index("板块名称")["区间涨幅%"],
                 title="行业板块周涨幅 TOP15 (2026-10-12 ~ 10-16)",
-                ylabel="周涨幅 %", path=f"{OUT}/16_2_bar_top15.png")
+                ylabel="周涨幅 %", path=f"{OUT}/柱状图_板块周涨幅TOP15.png")
 
     # 3) 直方图 —— 日涨跌幅分布
     rets = wine["收盘价"].pct_change().dropna() * 100
     pm.plot_hist(rets, bins=12, title="白酒板块日涨跌幅分布 (%)",
-                 xlabel="涨跌幅 %", path=f"{OUT}/16_3_hist_涨跌幅.png")
+                 xlabel="涨跌幅 %", path=f"{OUT}/直方图_日涨跌幅分布.png")
 
     # 4) 热力图 —— 多策略净值曲线相关性 (随机演示数据)
     rng = np.random.default_rng(42)
@@ -69,7 +69,7 @@ def main() -> None:
         "策略C-轮动": np.cumprod(1 + rng.normal(0.0002, 0.015, 240)), # 独立
         "策略D-对冲": np.cumprod(1 + rng.normal(0.0001, 0.005, 240)),
     })
-    pm.plot_heatmap(demo, path=f"{OUT}/16_4_heatmap_策略相关性.png")
+    pm.plot_heatmap(demo, path=f"{OUT}/热力图_策略相关性.png")
 
 
 if __name__ == "__main__":

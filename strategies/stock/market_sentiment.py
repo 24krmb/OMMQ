@@ -14,7 +14,7 @@
     - 涨停家数历史:按交易日逐日调用涨停池 / 跌停池
 说明:东方财富 push2/push2his 资金流接口在本机被限流,故资金流类指标改由其他源提供；
       涨停/跌停池走 push2ex 接口,本机可正常返回。
-输出:reports/YYYYMMDD/02.png(编号规则见 strategies/plot_paths.py)
+输出:reports/YYYYMMDD/市场情绪.png(命名规则见 strategies/plot_paths.py)
 运行:uv run python strategies/stock/market_sentiment.py [交易日数]   # 默认 15
 """
 
@@ -205,7 +205,7 @@ def main() -> None:
     )
     fig.tight_layout(rect=(0, 0, 1, 0.95))
 
-    out = report_image_path(2)
+    out = report_image_path("市场情绪")
     fig.savefig(out, dpi=150, bbox_inches="tight")
     plt.close(fig)
     print(f"图表已保存: {out}")

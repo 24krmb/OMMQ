@@ -10,7 +10,7 @@
 口径提醒 : 各指数以本币计价、未做汇率调整(欧元/英镑/瑞郎)，且均为价格指数(不含分红)。
 用法     : python plot_euro_indices_60d.py
 取数     : 复用同目录 gindex_fetch.py(多源降级 + 重试 + 中文字体)
-输出     : reports/YYYYMMDD/30_euro_index_60d.png(编号遵循 strategies/plot_paths.py)
+输出     : reports/YYYYMMDD/欧洲主要股指60日对比.png(命名遵循 strategies/plot_paths.py)
 依赖     : akshare>=1.20  pandas  matplotlib  requests
 """
 
@@ -36,8 +36,7 @@ from gindex_fetch import EM_CALL_PAUSE, N_DAYS, fetch_index, setup_font, em_glob
 from plot_paths import report_image_path
 
 # ════════════════════════ 可调参数 ════════════════════════
-OUT_NO         = 30          # 扩展图编号(09 起),见 strategies/plot_paths.py;1–29 已占用
-OUT_AUX        = "euro_index_60d"
+OUT_NAME       = "欧洲主要股指60日对比"   # 中文文件名,命名规则见 strategies/plot_paths.py
 COLOR_MODE     = "classic"   # "classic"=经典多色；"sign"=红涨绿跌按盈亏着色
 LOOKBACK_ROWS  = 160         # 每条指数回看最近160个交易日参与公共日求交集(8地节假日略有出入)
 MAX_STALE_DAYS = 10          # 序列最新收盘落后全场超过此天数即剔除,见 main 中的说明
@@ -158,7 +157,7 @@ def plot(cur: dict, missing: list):
         note += "｜未纳入: " + "、".join(missing)
     ax.set_title(note, fontsize=10.5, color=TEXT_SOFT, loc="left", pad=12)
 
-    out = report_image_path(OUT_NO, OUT_AUX)
+    out = report_image_path(OUT_NAME)
     fig.savefig(out, dpi=200, bbox_inches="tight", pad_inches=0.3)
     plt.close(fig)
     print(f"已保存: {out}")
